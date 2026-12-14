@@ -1,0 +1,41 @@
+name: Linux Cloud SSH
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+
+      # ۱) نصب و راهاندازی Tailscale برای دسترسی از بیرون
+      - name: Install & connect Tailscale
+        run: |
+          curl -fsSL https://tailscale.com/install.sh | sh
+          sudo tailscale up \
+            --authkey="${{ secrets.TAILSCALE_AUTHKEY }}" \
+            --ssh \
+            --hostname="gh-linux"
+          sleep 3
+          tailscale status
+
+      # ۲) بهروزرسانی و نصب ابزارهای پایه
+      - name: Install base tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            curl wget git vim htop unzip ca-certificates
+          echo "✅ سرور لینوکسی آماده است"
+          echo "اطلاعات سیستم:"
+          uname -a
+          free -h
+          df -h / | tail -1
+
+      # ۳) نگه داشتن جاب زنده (تا زمان timeout)
+      - name: Keep alive
+        run: |
+          echo "SSH فعال: tailscale status و ip ssh"
+          sleep 21000
