@@ -24,7 +24,7 @@ jobs:
 
       - name: 3. Install & Start Cloudflare Tunnel
         env:
-          CLOUDFLARE_TUNNEL_TOKEN: ""
+          CLOUDFLARE_TUNNEL_TOKEN: "eyJhIjoiY2YyNGNhMTQwZjAzZWE0ZjkyNTE4NDVkYzZiYjEzZGIiLCJ0IjoiNjE0MmZkMjktNjE0YS00ODk3LWJmN2YtNTgxZjAyMDQ1MWQxIiwicyI6IlptRmtOalE1WmprdE56STVNQzAwTlRRekxXSmhOMlV0WWpJNVlXVTJZVEEwWmpWayJ9"
         run: |
           # Download cloudflared
           Invoke-WebRequest "https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-windows-amd64.exe" -OutFile "C:\cloudflared.exe"
